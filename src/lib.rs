@@ -1,2 +1,3 @@
-pub mod advent_of_code_lib;
-mod advent_of_code_solutions;
+pub mod day;
+
+pub use day::Day;
