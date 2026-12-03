@@ -13,8 +13,8 @@ struct Config {
 #[derive(Deserialize)]
 struct Case {
     input: String,
-    part1: Option<String>,
-    part2: Option<String>
+    part1_exp: Option<String>,
+    part2_exp: Option<String>
 }
 
 fn main() {
@@ -28,7 +28,7 @@ fn main() {
     let toml_data_path = test_data_path.join("toml_data");
     assert!(toml_data_path.is_dir(), "toml_data dir not found");
 
-    let toml_file_path = toml_data_path.with_file_name(single_file_name);
+    let toml_file_path = toml_data_path.join(single_file_name);
     assert!(toml_file_path.is_file(), "single_file not found");
 
     let file_content = fs::read_to_string(toml_file_path).unwrap();
@@ -41,31 +41,32 @@ fn main() {
     assert!(test_expec_path.is_dir(), "test_epxec dir not found");
 
     let case_output = |out_file_name: &str, content: &str| {
-        let full_path = test_expec_path.with_file_name(out_file_name);
-        fs::write(full_path, content)
+        let full_path = test_expec_path.join(out_file_name);
+        fs::write(full_path, content.trim())
             .unwrap_or_else(|_| panic!("Failed to write out to {}", out_file_name));
     };
 
     for (i, case) in config.case.iter().enumerate() {
+        let case_plus = i + 1;
         // input
         {
-            let full_file_name = format!("{}c{}.in", filename_base, i);
-            let full_path = test_expec_path.with_file_name(&full_file_name);
-            fs::write(full_path, &(case.input))
+            let full_file_name = format!("{}c{}.in", filename_base, case_plus);
+            let full_path = test_expec_path.join(&full_file_name);
+            fs::write(full_path, case.input.trim())
                 .unwrap_or_else(|_| panic!("Failed to write .in to {}", full_file_name.as_str()));
         }
         //part 1
-        if let Some(expected1) = &(case.part1) {
+        if let Some(expected1) = &(case.part1_exp) {
             case_output(
-                format!("{}c{}.1out", filename_base, i).as_str(),
+                format!("{}c{}.1out", filename_base, case_plus).as_str(),
                 expected1.as_str()
             )
         }
 
         //part 2
-        if let Some(expected2) = &(case.part2) {
+        if let Some(expected2) = &(case.part2_exp) {
             case_output(
-                format!("{}c{}.2out", filename_base, i).as_str(),
+                format!("{}c{}.2out", filename_base, case_plus).as_str(),
                 expected2.as_str()
             )
         }
