@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AOC example day config",
+  "description": "A full example config for an AOC day",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "year": {
+      "description": "Year of the aoc examples",
+      "type": "integer"
+    },
+    "day": {
+      "description": "Day of the aoc examples",
+      "type": "integer"
+    },
+    "case": {
+      "description": "Example cases",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "input": {
+            "description": "Case input",
+            "type": "string",
+            "minimum": 1,
+            "maximum": 1
+          },
+          "part1_exp": {
+            "description": "Expected output for part 1",
+            "type": "string",
+            "maximum": 1
+          },
+          "part2_exp": {
+            "description": "Expected output for part 2",
+            "type": "string",
+            "maximum": 1
+          }
+        }
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    }
+  }
+}

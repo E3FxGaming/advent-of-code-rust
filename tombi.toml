@@ -1,0 +1,11 @@
+[files]
+include = ["test_data/toml_data/*.toml"]
+
+[schema]
+enabled = true
+strict = true
+
+[[schemas]]
+toml-version = "v1.1.0"
+path = "test_config.schema.json"
+include = ["test_data/toml_data/*.toml"]
