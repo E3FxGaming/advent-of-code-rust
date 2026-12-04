@@ -94,8 +94,7 @@ impl Day for Day03 {
 
         let mut squares: HashSet<[usize; 4]> = HashSet::new();
 
-        for first_id in 0..tree_registry.len() {
-            let first_coord = &tree_registry[first_id];
+        for (first_id, first_coord) in tree_registry.iter().enumerate() {
             for second_id in (first_id + 1)..tree_registry.len() {
                 let second_coord = &tree_registry[second_id];
                 let potential_squares = theoretical_squares(&(*first_coord, *second_coord));
