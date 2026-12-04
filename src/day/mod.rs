@@ -17,7 +17,7 @@ pub fn run_day<T: Day>(day: T) {
     );
 
     println!("Year {}, day {}, running on: {}", T::YEAR, T::DAY, input_path_str);
-    let contents = fs::read_to_string(input_path_str).unwrap();
+    let contents = fs::read_to_string(input_path_str).unwrap().trim().to_string();
 
     println!("Part 1: {}", day.solve_part1(&contents));
     println!("Part 2: {}", day.solve_part2(&contents));

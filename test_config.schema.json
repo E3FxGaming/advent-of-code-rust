@@ -3,6 +3,7 @@
   "title": "AOC example day config",
   "description": "A full example config for an AOC day",
   "type": "object",
+  "required": ["year", "day", "case"],
   "additionalProperties": false,
   "properties": {
     "year": {
@@ -19,22 +20,19 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
+        "required": ["input"],
         "properties": {
           "input": {
             "description": "Case input",
-            "type": "string",
-            "minimum": 1,
-            "maximum": 1
+            "type": "string"
           },
           "part1_exp": {
             "description": "Expected output for part 1",
-            "type": "string",
-            "maximum": 1
+            "type": "string"
           },
           "part2_exp": {
             "description": "Expected output for part 2",
-            "type": "string",
-            "maximum": 1
+            "type": "string"
           }
         }
       },
