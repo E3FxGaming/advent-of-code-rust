@@ -104,7 +104,9 @@ fn get_toml_paths(config: &ExampleWriterConfig) -> Result<Vec<PathBuf>, Box<dyn 
     Ok(paths)
 }
 
-pub fn update_all(data_filter: Option<fn(&[Config]) -> Vec<&Config>>) -> Result<(), Box<dyn Error>> {
+
+type FilterConfig = fn(&[Config]) -> Vec<&Config>;
+pub fn update_all(data_filter: Option<FilterConfig>, overwrite_existing: bool) -> Result<(), Box<dyn Error>> {
     let config = get_example_writer_config();
     let toml_paths = get_toml_paths(&config)?;
     let toml_data = all_toml_data(&toml_paths)?;
@@ -114,7 +116,7 @@ pub fn update_all(data_filter: Option<fn(&[Config]) -> Vec<&Config>>) -> Result<
         None => toml_data.iter().collect()
     };
     toml_data_filtered.iter().for_each(|test_config|
-        handle_toml_config(test_config, &config.cases_dir_path, true)
+        handle_toml_config(test_config, &config.cases_dir_path, overwrite_existing)
     );
 
     Ok(())
@@ -136,5 +138,5 @@ pub fn update_latest() -> Result<(), Box<dyn Error>> {
 
         result
     }
-    update_all(Some(latest_filter))
+    update_all(Some(latest_filter), true)
 }
